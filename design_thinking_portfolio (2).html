@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Design Thinking Portfolio – UNAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e1117;
+    --cream: #f5f0e8;
+    --terracotta: #c05f3c;
+    --gold: #c9a84c;
+    --sage: #5a7a5e;
+    --dust: #e8dfd0;
+    --charcoal: #2a2d35;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: .6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 5%;
+    background: rgba(245,240,232,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--terracotta);
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--charcoal);
+    font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 8rem 5% 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-shape {
+    position: absolute; top: -10%; right: -5%;
+    width: 55vw; height: 110vh;
+    background: linear-gradient(160deg, var(--charcoal) 0%, #1e2535 100%);
+    clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--gold); color: #fff;
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: .3rem .9rem; border-radius: 2px; margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { color: var(--terracotta); font-style: italic; }
+  .hero-sub {
+    font-size: 1rem; line-height: 1.7; color: #555;
+    max-width: 420px; margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: inline-block; padding: .85rem 2rem;
+    background: var(--terracotta); color: #fff;
+    text-decoration: none; font-size: .85rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border-radius: 3px;
+    transition: background .25s, transform .2s;
+  }
+  .hero-cta:hover { background: #a84e30; transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; gap: 1.2rem; align-items: flex-end;
+  }
+  .hero-img-frame {
+    width: 100%; max-width: 430px;
+    border-radius: 4px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    position: relative;
+  }
+  .hero-img-frame img { width: 100%; height: 300px; object-fit: cover; display: block; }
+  .hero-img-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, transparent);
+    color: #fff; font-size: .75rem; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 1.5rem 1rem .8rem;
+  }
+  .hero-badge {
+    background: var(--gold); color: #fff;
+    padding: .6rem 1.2rem; border-radius: 3px;
+    font-size: .78rem; letter-spacing: 0.06em; text-transform: uppercase;
+    align-self: flex-end;
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 6rem 5%; }
+  .section-tag {
+    font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: .5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--ink); margin-bottom: 1rem;
+  }
+  .divider {
+    width: 50px; height: 3px;
+    background: var(--terracotta); margin: 1.2rem 0 2.5rem;
+  }
+
+  /* ── TEAM SECTION ── */
+  #team { background: var(--charcoal); }
+  #team .section-tag { color: var(--gold); }
+  #team .section-title { color: var(--cream); }
+  #team .divider { background: var(--terracotta); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem; margin-top: 1rem;
+  }
+  .team-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px; padding: 1.6rem;
+    transition: transform .25s, border-color .25s;
+  }
+  .team-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+  .team-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--terracotta), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;
+  }
+  .team-name { color: #fff; font-size: .9rem; font-weight: 500; margin-bottom: .3rem; }
+  .team-id { color: rgba(255,255,255,0.4); font-size: .75rem; letter-spacing: .06em; }
+
+  /* ── INTRO ── */
+  #intro { background: var(--dust); }
+  .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .intro-text p { font-size: .97rem; line-height: 1.85; color: #444; margin-bottom: 1.2rem; }
+  .intro-visual { position: relative; }
+  .intro-img {
+    width: 100%; border-radius: 4px; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+  .intro-img img { width: 100%; height: 350px; object-fit: cover; display: block; }
+  .intro-stat {
+    position: absolute; bottom: -1.5rem; left: -1.5rem;
+    background: var(--terracotta); color: #fff;
+    padding: 1.2rem 1.8rem; border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(192,95,60,0.35);
+  }
+  .intro-stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; }
+  .intro-stat-label { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+
+  /* ── STAGES ── */
+  #stages { background: #fff; }
+  .stages-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0; margin-top: 2rem;
+    border: 1px solid #e0d8cc; border-radius: 6px; overflow: hidden;
+  }
+  .stage-card {
+    padding: 2.5rem 1.5rem;
+    border-right: 1px solid #e0d8cc;
+    transition: background .25s;
+    cursor: default;
+  }
+  .stage-card:last-child { border-right: none; }
+  .stage-card:hover { background: var(--dust); }
+  .stage-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: rgba(201,168,76,0.2);
+    line-height: 1; margin-bottom: .8rem;
+  }
+  .stage-card:hover .stage-num { color: rgba(192,95,60,0.25); }
+  .stage-icon { font-size: 1.8rem; margin-bottom: .8rem; }
+  .stage-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--terracotta); margin-bottom: .6rem;
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  .stage-desc { font-size: .8rem; line-height: 1.65; color: #666; }
+
+  /* ── EMPATHY ── */
+  #empathy {
+    background: linear-gradient(160deg, var(--charcoal) 0%, #1a2030 100%);
+    position: relative; overflow: hidden;
+  }
+  #empathy::before {
+    content: 'EMPATHIZE';
+    position: absolute; top: -2rem; right: -2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 14vw; font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none; user-select: none;
+  }
+  #empathy .section-title { color: var(--cream); }
+  .empathy-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .empathy-text p { color: rgba(255,255,255,0.75); font-size: .95rem; line-height: 1.85; margin-bottom: 1.2rem; }
+  .quote-box {
+    border-left: 3px solid var(--gold);
+    padding: 1.2rem 1.5rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 0 4px 4px 0;
+    margin-top: 1.5rem;
+  }
+  .quote-box p { color: rgba(255,255,255,0.9) !important; font-style: italic; font-size: 1rem !important; }
+  .empathy-img {
+    border-radius: 4px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+  .empathy-img img { width: 100%; height: 360px; object-fit: cover; display: block; }
+
+  /* ── PROBLEM ── */
+  #problem { background: var(--dust); }
+  .problem-inner {
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 5rem; align-items: start;
+  }
+  .problem-text p { font-size: .97rem; line-height: 1.85; color: #444; margin-bottom: 1.2rem; }
+  .problem-statement {
+    background: var(--terracotta); color: #fff;
+    padding: 2.5rem; border-radius: 6px;
+    box-shadow: 0 20px 50px rgba(192,95,60,0.3);
+    position: sticky; top: 7rem;
+  }
+  .problem-statement h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 1rem; letter-spacing: .04em;
+    text-transform: uppercase; opacity: .8;
+  }
+  .problem-statement p {
+    font-size: .92rem; line-height: 1.8; opacity: .95;
+  }
+
+  /* ── IDEATION ── */
+  #ideation { background: #fff; }
+  .ideation-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .ideation-text p { font-size: .97rem; line-height: 1.85; color: #444; margin-bottom: 1.2rem; }
+  .idea-pills { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+  .pill {
+    background: var(--dust); border: 1px solid rgba(201,168,76,0.4);
+    color: var(--charcoal); padding: .45rem .9rem;
+    border-radius: 30px; font-size: .78rem;
+    transition: background .2s, color .2s;
+  }
+  .pill:hover { background: var(--gold); color: #fff; }
+  .ideation-sketches { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .sketch-card {
+    border-radius: 4px; overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    transition: transform .25s;
+  }
+  .sketch-card:hover { transform: scale(1.03); }
+  .sketch-card:first-child { grid-column: 1/-1; }
+  .sketch-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .sketch-card:first-child img { height: 220px; }
+
+  /* ── PROTOTYPE ── */
+  #prototype { background: var(--charcoal); }
+  #prototype .section-title { color: var(--cream); }
+  .proto-text p { color: rgba(255,255,255,0.75); font-size: .95rem; line-height: 1.85; margin-bottom: 1.2rem; }
+  .proto-gallery {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: .8rem; margin-top: 2rem;
+  }
+  .proto-item { border-radius: 4px; overflow: hidden; position: relative; }
+  .proto-item:first-child { grid-row: 1/3; }
+  .proto-item img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 180px; }
+  .proto-item::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(14,17,23,0.5) 0%, transparent 50%);
+  }
+
+  /* ── TESTING ── */
+  #testing { background: var(--dust); }
+  .testing-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .testing-img {
+    border-radius: 4px; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+  .testing-img img { width: 100%; height: 400px; object-fit: cover; display: block; }
+  .testing-text p { font-size: .97rem; line-height: 1.85; color: #444; margin-bottom: 1.2rem; }
+  .observation-cards { display: flex; flex-direction: column; gap: .9rem; margin-top: 1.5rem; }
+  .obs-card {
+    background: #fff; border-radius: 4px;
+    padding: 1rem 1.2rem; display: flex; gap: 1rem; align-items: flex-start;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border-left: 3px solid var(--terracotta);
+  }
+  .obs-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: .1rem; }
+  .obs-text { font-size: .83rem; line-height: 1.6; color: #555; }
+
+  /* ── REFLECTION ── */
+  #reflection { background: #fff; }
+  .reflection-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .reflection-text p { font-size: .97rem; line-height: 1.85; color: #444; margin-bottom: 1.2rem; }
+  .strength-weakness { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.5rem; }
+  .sw-card {
+    background: var(--dust); border-radius: 4px; padding: 1.4rem;
+  }
+  .sw-card.weakness { background: #fef4f0; }
+  .sw-title {
+    font-size: .7rem; text-transform: uppercase; letter-spacing: .1em;
+    font-weight: 600; margin-bottom: .8rem;
+  }
+  .sw-card .sw-title { color: var(--sage); }
+  .sw-card.weakness .sw-title { color: var(--terracotta); }
+  .sw-item { font-size: .8rem; line-height: 1.6; color: #555; padding: .3rem 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .sw-item:last-child { border-bottom: none; }
+  .reflection-quote {
+    background: linear-gradient(135deg, var(--charcoal), #1a2030);
+    color: #fff; padding: 3rem; border-radius: 6px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    position: sticky; top: 7rem;
+  }
+  .reflection-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; line-height: 1.5; font-style: italic;
+    color: #fff; margin-bottom: 1.5rem;
+  }
+  .reflection-quote cite {
+    font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--gold); opacity: .8;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.5);
+    padding: 3rem 5%; text-align: center;
+    font-size: .8rem; letter-spacing: .04em; line-height: 1.8;
+  }
+  footer strong { color: var(--gold); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding-top: 7rem; }
+    .hero-bg-shape { display: none; }
+    .hero-right { align-items: flex-start; }
+    .intro-grid, .empathy-inner, .problem-inner,
+    .ideation-inner, .testing-inner, .reflection-inner { grid-template-columns: 1fr; }
+    .stages-grid { grid-template-columns: 1fr 1fr; }
+    .proto-gallery { grid-template-columns: 1fr 1fr; }
+    .proto-item:first-child { grid-row: auto; }
+  }
+  @media (max-width: 600px) {
+    .stages-grid { grid-template-columns: 1fr; }
+    .strength-weakness { grid-template-columns: 1fr; }
+    .ideation-sketches { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Design Thinking · UNAM</div>
+  <ul class="nav-links">
+    <li><a href="#intro">Intro</a></li>
+    <li><a href="#stages">Stages</a></li>
+    <li><a href="#empathy">Empathy</a></li>
+    <li><a href="#ideation">Ideation</a></li>
+    <li><a href="#prototype">Prototype</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-left fade-up">
+    <span class="hero-tag">Assignment Portfolio · U5880QD</span>
+    <h1 class="hero-title">
+      The Impact of<br><em>Limited Classroom</em><br>Equipment
+    </h1>
+    <p class="hero-sub">A Design Thinking study exploring how Namibian secondary school Geography classrooms can overcome resource constraints through human-centred innovation.</p>
+    <a href="#intro" class="hero-cta">Explore Portfolio</a>
+  </div>
+  <div class="hero-right fade-up">
+    <div class="hero-img-frame">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80" alt="Students learning">
+      <div class="hero-img-label">Namibian Secondary Schools</div>
+    </div>
+    <div class="hero-badge">University of Namibia</div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-tag">Group Members</div>
+  <h2 class="section-title" style="color:var(--cream)">Our Team</h2>
+  <div class="divider"></div>
+  <div class="team-grid">
+    <div class="team-card fade-up">
+      <div class="team-avatar">P</div>
+      <div class="team-name">Purity A. T Karises</div>
+      <div class="team-id">222058196</div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">T</div>
+      <div class="team-name">Trevio M Richter</div>
+      <div class="team-id">223000795</div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">A</div>
+      <div class="team-name">Anna Christian</div>
+      <div class="team-id">222109475</div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">A</div>
+      <div class="team-name">Aquila L ǁGowases</div>
+      <div class="team-id">222117028</div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">S</div>
+      <div class="team-name">Sven A Simon</div>
+      <div class="team-id">222127309</div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">J</div>
+      <div class="team-name">Johanna Gauases</div>
+      <div class="team-id">222133422</div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">F</div>
+      <div class="team-name">Fransina N Shanyengange</div>
+      <div class="team-id">222027959</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section id="intro">
+  <div class="intro-grid">
+    <div class="intro-text fade-up">
+      <div class="section-tag">Context</div>
+      <h2 class="section-title">Introduction</h2>
+      <div class="divider"></div>
+      <p>In many Namibian secondary schools, teaching and learning often take place in classrooms with limited equipment. This can make it difficult for teachers to present lessons in a clear and engaging way, especially in a subject like Geography where learners need to see maps, diagrams, or models to fully understand certain concepts.</p>
+      <p>Because these resources are not always available, lessons tend to rely more on explanation and board work, which does not always support all learners. This study uses a Design Thinking approach to look at this issue from the perspective of both teachers and learners.</p>
+      <p>Instead of only focusing on the problem, the aim is to better understand their experiences and then think of practical ways to improve the situation — simple and realistic solutions that can support teaching and learning even in schools with limited resources.</p>
+    </div>
+    <div class="intro-visual fade-up">
+      <div class="intro-img">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800&q=80" alt="Classroom resources">
+      </div>
+      <div class="intro-stat">
+        <div class="intro-stat-num">5</div>
+        <div class="intro-stat-label">Design Thinking Stages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGES -->
+<section id="stages">
+  <div class="section-tag">Methodology</div>
+  <h2 class="section-title">The Five Stages of Design Thinking</h2>
+  <div class="divider"></div>
+  <div class="stages-grid">
+    <div class="stage-card fade-up">
+      <div class="stage-num">01</div>
+      <div class="stage-icon">🤝</div>
+      <div class="stage-name">Empathize</div>
+      <div class="stage-desc">Understand the experiences of both teachers and learners in under-resourced Geography classrooms.</div>
+    </div>
+    <div class="stage-card fade-up">
+      <div class="stage-num">02</div>
+      <div class="stage-icon">🎯</div>
+      <div class="stage-name">Define</div>
+      <div class="stage-desc">Clearly articulate the core problem: limited tools, teaching barriers, and diverse learner needs.</div>
+    </div>
+    <div class="stage-card fade-up">
+      <div class="stage-num">03</div>
+      <div class="stage-icon">💡</div>
+      <div class="stage-name">Ideate</div>
+      <div class="stage-desc">Brainstorm affordable, locally-sourced teaching aids — from handmade maps to clay landform models.</div>
+    </div>
+    <div class="stage-card fade-up">
+      <div class="stage-num">04</div>
+      <div class="stage-icon">🔧</div>
+      <div class="stage-name">Prototype</div>
+      <div class="stage-desc">Build low-cost geography teaching kits using recycled and locally available materials.</div>
+    </div>
+    <div class="stage-card fade-up">
+      <div class="stage-num">05</div>
+      <div class="stage-icon">✅</div>
+      <div class="stage-name">Test</div>
+      <div class="stage-desc">Trial the kits in real classrooms, observe student engagement and refine based on feedback.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EMPATHY -->
+<section id="empathy">
+  <div class="empathy-inner">
+    <div class="empathy-text fade-up">
+      <div class="section-tag" style="color:var(--gold)">Stage 01</div>
+      <h2 class="section-title">Empathy Research</h2>
+      <div class="divider"></div>
+      <p>Some geography classrooms, especially in schools with fewer resources, often lack essential teaching equipment such as maps, globes, atlases, or projectors. From classroom observations and peer discussions, this is a common challenge — teachers mostly rely on verbal explanations and chalkboard work.</p>
+      <p>From the teacher's side, this makes teaching more difficult, especially when dealing with topics that need visual support. In one observed lesson, the teacher had to draw a map on the board, which took a lot of time and was not very clear.</p>
+      <p>Learners are equally affected. Some mentioned they find it difficult to understand topics like landforms or continents without proper visual materials. It was also noticeable that learners lost focus during long explanations and were less willing to participate.</p>
+      <div class="quote-box">
+        <p>"Learning becomes meaningful when learners can see, touch, and experience what they are taught."</p>
+      </div>
+    </div>
+    <div class="empathy-img fade-up">
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80" alt="Teacher in classroom">
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM STATEMENT -->
+<section id="problem">
+  <div class="problem-inner">
+    <div class="problem-text fade-up">
+      <div class="section-tag">Stage 02</div>
+      <h2 class="section-title">Define — Problem Statement</h2>
+      <div class="divider"></div>
+      <p>After gaining a clear understanding of the situation, the next step is to define the problem comprehensively. In many geography classrooms, teachers find it difficult to explain complex topics clearly — not only due to the absence of maps, globes, models and visual aids, but also because of limited access to up-to-date resources, technology, and professional support.</p>
+      <p>Because of these limitations, teachers often depend on traditional approaches such as lecturing, which may not suit all learners or keep them fully engaged. This reduces the range of strategies available and makes it harder for learners to grasp abstract ideas like climate systems, landforms, and spatial relationships.</p>
+      <p>Additionally, large class sizes, time constraints, and a lack of support can prevent teachers from creating interactive and meaningful experiences. Learners may also struggle to connect lessons to real-life situations, affecting both understanding and memory.</p>
+    </div>
+    <div class="fade-up">
+      <div class="problem-statement">
+        <h3>Problem Statement</h3>
+        <p>How can we improve learners' understanding and interest in geographical concepts in classrooms with little or no teaching equipment, while also taking into account issues such as limited resources, teaching approaches, different learning needs, and overall classroom conditions?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDEATION -->
+<section id="ideation">
+  <div class="ideation-inner">
+    <div class="ideation-text fade-up">
+      <div class="section-tag">Stage 03</div>
+      <h2 class="section-title">Ideation</h2>
+      <div class="divider"></div>
+      <p>After looking at the challenges caused by the lack of classroom equipment, the next step was to think of possible ways to improve teaching and learning in geography classrooms. The main focus was to come up with ideas that are simple, affordable, and realistic for schools with limited resources.</p>
+      <p>During brainstorming, a number of ideas emerged. The most practical option was developing low-cost teaching aids using locally available or recycled materials — affordable, visual, and easy to create collaboratively with learners.</p>
+      <div class="idea-pills">
+        <span class="pill">🗺️ Handmade cardboard maps</span>
+        <span class="pill">🌍 Recycled material globe</span>
+        <span class="pill">🏔️ Clay landform models</span>
+        <span class="pill">📇 Geography flashcards</span>
+        <span class="pill">📋 Classroom display posters</span>
+        <span class="pill">👐 Learner-made materials</span>
+      </div>
+    </div>
+    <div class="ideation-sketches fade-up">
+      <div class="sketch-card">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80" alt="Geography learning">
+      </div>
+      <div class="sketch-card">
+        <img src="https://images.unsplash.com/photo-1447069387593-a5de0862481e?w=800&q=80" alt="World map">
+      </div>
+      <div class="sketch-card">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=80" alt="Classroom activity">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOTYPE -->
+<section id="prototype">
+  <div class="section-tag" style="color:var(--gold)">Stage 04</div>
+  <h2 class="section-title">Prototype</h2>
+  <div class="divider"></div>
+  <div class="proto-text fade-up" style="max-width:700px; margin-bottom:0;">
+    <p>The lack of classroom equipment significantly influences teaching strategies and learners' understanding. Teachers adapted by improvising with locally available objects — soil, stones, or containers of water — to explain topics like erosion, river processes, or weather patterns.</p>
+    <p>Geography relies heavily on visual interpretation. Without maps or visual aids, learners may struggle to imagine places and landscapes. Teachers used learner-centred strategies — group discussions, Q&A sessions, and real-life local examples — to bridge this gap.</p>
+  </div>
+  <div class="proto-gallery fade-up">
+    <div class="proto-item">
+      <img src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=800&q=80" alt="Paper globe prototype">
+    </div>
+    <div class="proto-item">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" alt="Students working together">
+    </div>
+    <div class="proto-item">
+      <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=800&q=80" alt="Teaching materials">
+    </div>
+    <div class="proto-item">
+      <img src="https://images.unsplash.com/photo-1567168544813-cc03465b4fa8?w=800&q=80" alt="Map drawing">
+    </div>
+  </div>
+</section>
+
+<!-- TESTING -->
+<section id="testing">
+  <div class="testing-inner">
+    <div class="testing-img fade-up">
+      <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&q=80" alt="Students in classroom">
+    </div>
+    <div class="testing-text fade-up">
+      <div class="section-tag">Stage 05</div>
+      <h2 class="section-title">Testing &amp; Feedback</h2>
+      <div class="divider"></div>
+      <p>The prototype was tested in an actual classroom during the testing period to determine its feasibility as a teaching tool. Teaching kits (low-cost materials) were used in lessons, and teachers observed student interactions.</p>
+      <p>Students provided feedback on what was helpful, what they liked, and what was difficult. This feedback is crucial for reflection and ongoing refinement of the kits.</p>
+      <div class="observation-cards">
+        <div class="obs-card">
+          <div class="obs-icon">👁️</div>
+          <div class="obs-text"><strong>Student interactions</strong> — How learners engaged with each kit component during lessons.</div>
+        </div>
+        <div class="obs-card">
+          <div class="obs-icon">🙋</div>
+          <div class="obs-text"><strong>Participation rate</strong> — Whether kit use increased willingness to engage and ask questions.</div>
+        </div>
+        <div class="obs-card">
+          <div class="obs-icon">🧠</div>
+          <div class="obs-text"><strong>Concept comprehension</strong> — Whether learners demonstrated improved understanding of geography topics.</div>
+        </div>
+        <div class="obs-card">
+          <div class="obs-icon">🔄</div>
+          <div class="obs-text"><strong>Iterative refinement</strong> — Changes made based on feedback to improve clarity, visuals, and durability.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section id="reflection">
+  <div class="reflection-inner">
+    <div class="reflection-text fade-up">
+      <div class="section-tag">Conclusion</div>
+      <h2 class="section-title">Reflection</h2>
+      <div class="divider"></div>
+      <p>The testing phase of the low-cost geography teaching kit revealed both strengths and areas needing improvement. The solution demonstrated clear potential in addressing limited classroom resources, with engaging features that encouraged active learner participation.</p>
+      <p>The use of locally available and recycled materials proved practical, sustainable, and affordable. However, challenges included the quality and durability of handmade materials, and the significant time required to create them.</p>
+      <p>Overall, the prototype partially met learners' needs by improving engagement and basic understanding but did not fully resolve all challenges. Low-cost teaching aids are a creative response to resource constraints but require ongoing refinement.</p>
+      <div class="strength-weakness">
+        <div class="sw-card">
+          <div class="sw-title">✅ Strengths</div>
+          <div class="sw-item">Increased learner engagement</div>
+          <div class="sw-item">Affordable & sustainable</div>
+          <div class="sw-item">Locally sourced materials</div>
+          <div class="sw-item">Improved basic understanding</div>
+        </div>
+        <div class="sw-card weakness">
+          <div class="sw-title">⚠️ Challenges</div>
+          <div class="sw-item">Material durability issues</div>
+          <div class="sw-item">Time-intensive to create</div>
+          <div class="sw-item">Unequal learner benefit</div>
+          <div class="sw-item">Needs structured activities</div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="reflection-quote">
+        <blockquote>"Learning becomes meaningful when learners can see, touch, and experience what they are taught."</blockquote>
+        <cite>Design Thinking Portfolio · U5880QD · UNAM</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Design Thinking Assignment Portfolio</strong> · U5880QD</p>
+  <p>University of Namibia · Geography Education · 2024</p>
+  <p style="margin-top:.5rem; opacity:.5;">Purity Karises · Trevio Richter · Anna Christian · Aquila ǁGowases · Sven Simon · Johanna Gauases · Fransina Shanyengange</p>
+</footer>
+
+<script>
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
